@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hotel Harapan Jaya — Menginap Nyaman, Dilayani Sepenuh Hati</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FAF8F5;
+      --bg-white: #FFFFFF;
+      --primary: #1E3A2F;
+      --primary-light: #2C5243;
+      --accent: #C59B48;
+      --accent-hover: #B08736;
+      --text-dark: #1C1C1C;
+      --text-muted: #5F6368;
+      --border: #E6E1D8;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(30, 58, 47, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .font-serif {
+      font-family: 'Playfair Display', serif;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 248, 245, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1.5px solid transparent;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-light);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-sm {
+      padding: 9px 20px;
+      font-size: 0.88rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 72px 0 84px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 4vw, 3.4rem);
+      line-height: 1.16;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      max-width: 520px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .photo-placeholder {
+      background: linear-gradient(135deg, #EAE4D8 0%, #DFD6C5 100%);
+      border: 2px dashed #C2B69E;
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #6B614E;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-photo {
+      height: 400px;
+      box-shadow: var(--shadow);
+    }
+
+    .photo-placeholder span.tag {
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .photo-placeholder small {
+      font-size: 0.8rem;
+      opacity: 0.85;
+    }
+
+    /* Section General */
+    section {
+      padding: 80px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 48px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.85rem, 3vw, 2.5rem);
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+    }
+
+    /* Kamar Section */
+    .bg-white {
+      background-color: var(--bg-white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .room-card {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .room-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .room-photo {
+      height: 210px;
+      border: none;
+      border-bottom: 1px dashed #C2B69E;
+      border-radius: 0;
+    }
+
+    .room-body {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .room-title {
+      font-size: 1.35rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .room-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .room-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .price {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1.05rem;
+    }
+
+    .price small {
+      font-weight: 400;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    /* Fasilitas Section */
+    .facilities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+    }
+
+    .facility-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+
+    .facility-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(197, 155, 72, 0.15);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 16px;
+    }
+
+    .facility-card h3 {
+      font-size: 1.15rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .facility-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Booking & Kontak Section */
+    .booking-box {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .booking-info h2 {
+      font-size: 2.1rem;
+      margin-bottom: 14px;
+    }
+
+    .booking-info p {
+      color: rgba(255, 255, 255, 0.82);
+      margin-bottom: 24px;
+    }
+
+    .contact-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .booking-form {
+      background: var(--bg-white);
+      color: var(--text-dark);
+      padding: 28px;
+      border-radius: var(--radius);
+      display: grid;
+      gap: 14px;
+    }
+
+    .form-group {
+      display: grid;
+      gap: 6px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    input:focus, select:focus {
+      outline: 2px solid var(--accent);
+      border-color: transparent;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 28px 24px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid, .booking-box {
+        grid-template-columns: 1fr;
+      }
+      .booking-box {
+        padding: 32px 24px;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header & Navigasi -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="#" class="brand">Hotel Harapan Jaya</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#kamar">Kamar</a></li>
+          <li><a href="#fasilitas">Fasilitas</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+          <li><a href="#pesan" class="btn btn-primary btn-sm">Pesan Kamar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Selamat Datang</span>
+        <h1>Menginap nyaman, dilayani sepenuh hati.</h1>
+        <p>
+          Hotel Harapan Jaya menyambut Anda untuk perjalanan bisnis maupun liburan.
+          Nikmati ketenangan kamar yang bersih, lokasi strategis, serta keramahan staf kami selama 24 jam.
+        </p>
+        <div class="hero-actions">
+          <a href="#pesan" class="btn btn-primary">Pesan Sekarang</a>
+          <a href="#kamar" class="btn btn-outline">Lihat Kamar</a>
+        </div>
+      </div>
+
+      <!-- Ganti div ini dengan tag <img src="foto-hotel.jpg" alt="Hotel Harapan Jaya"> -->
+      <div class="photo-placeholder hero-photo">
+        <span class="tag">[FOTO HOTEL]</span>
+        <small>Ganti bagian ini dengan gambar eksterior atau lobi utama Hotel Harapan Jaya</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pilihan Kamar -->
+  <section id="kamar" class="bg-white">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Kamar</span>
+        <h2>Pilihan kamar untuk setiap kebutuhan</h2>
+        <p>Dirancang untuk kenyamanan istirahat Anda dengan fasilitas lengkap dan suasana hangat.</p>
+      </div>
+
+      <div class="rooms-grid">
+        <!-- Kamar Standar -->
+        <article class="room-card">
+          <div class="photo-placeholder room-photo">
+            <span class="tag">[FOTO KAMAR STANDAR]</span>
+            <small>Ukuran rekomendasi: 800 x 500 px</small>
+          </div>
+          <div class="room-body">
+            <h3 class="room-title">Kamar Standar</h3>
+            <p class="room-desc">Pilihan praktis dan nyaman untuk pelancong solo maupun pasangan. Dilengkapi tempat tidur empuk, AC, Wi-Fi cepat, dan kamar mandi dalam.</p>
+            <div class="room-footer">
+              <div class="price">Rp 350.000 <small>/ malam</small></div>
+              <a href="#pesan" class="btn btn-outline btn-sm" onclick="pilihKamar('Kamar Standar')">Pilih</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Kamar Deluxe -->
+        <article class="room-card">
+          <div class="photo-placeholder room-photo">
+            <span class="tag">[FOTO KAMAR DELUXE]</span>
+            <small>Ukuran rekomendasi: 800 x 500 px</small>
+          </div>
+          <div class="room-body">
+            <h3 class="room-title">Kamar Deluxe</h3>
+            <p class="room-desc">Ruang lebih luas dengan area kerja ergonomis, TV layar datar, pembuat kopi/teh, serta pemandangan kota yang menenangkan.</p>
+            <div class="room-footer">
+              <div class="price">Rp 500.000 <small>/ malam</small></div>
+              <a href="#pesan" class="btn btn-outline btn-sm" onclick="pilihKamar('Kamar Deluxe')">Pilih</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Kamar Suite -->
+        <article class="room-card">
+          <div class="photo-placeholder room-photo">
+            <span class="tag">[FOTO KAMAR SUITE]</span>
+            <small>Ukuran rekomendasi: 800 x 500 px</small>
+          </div>
+          <div class="room-body">
+            <h3 class="room-title">Kamar Suite</h3>
+            <p class="room-desc">Kenyamanan terbaik untuk keluarga atau tamu VIP dengan ruang duduk terpisah, tempat tidur King Size, dan sarapan gratis untuk 2 orang.</p>
+            <div class="room-footer">
+              <div class="price">Rp 750.000 <small>/ malam</small></div>
+              <a href="#pesan" class="btn btn-outline btn-sm" onclick="pilihKamar('Kamar Suite')">Pilih</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fasilitas -->
+  <section id="fasilitas">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Fasilitas</span>
+        <h2>Semua yang Anda butuhkan selama menginap</h2>
+      </div>
+
+      <div class="facilities-grid">
+        <div class="facility-card">
+          <div class="facility-icon">Wi-Fi</div>
+          <h3>Internet Cepat 24 Jam</h3>
+          <p>Akses Wi-Fi berkecepatan tinggi gratis di seluruh kamar dan area lobi hotel.</p>
+        </div>
+        <div class="facility-card">
+          <div class="facility-icon">P</div>
+          <h3>Area Parkir Luas</h3>
+          <p>Parkir kendaraan roda dua dan roda empat yang aman dengan penjagaan 24 jam.</p>
+        </div>
+        <div class="facility-card">
+          <div class="facility-icon">24J</div>
+          <h3>Resepsionis 24 Jam</h3>
+          <p>Layanan check-in fleksibel dan bantuan staf ramah kapan pun Anda membutuhkan.</p>
+        </div>
+        <div class="facility-card">
+          <div class="facility-icon">AC</div>
+          <h3>Ruangan Nyaman &amp; Bersih</h3>
+          <p>Kebersihan kamar terjaga setiap hari dengan pendingin udara dan air hangat.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pemesanan & Kontak -->
+  <section id="kontak">
+    <div class="container">
+      <div class="booking-box" id="pesan">
+        <div class="booking-info">
+          <span class="eyebrow" style="color: #E7C882;">Reservasi &amp; Kontak</span>
+          <h2>Siap merencanakan kunjungan Anda?</h2>
+          <p>Isi formulir di samping untuk cek ketersediaan kamar atau hubungi tim reservasi kami secara langsung.</p>
+          <ul class="contact-list">
+            <li><strong>Alamat:</strong> Jl. Harapan Jaya No. 123 (Isi Alamat Lengkap Hotel)</li>
+            <li><strong>Telepon / WhatsApp:</strong> +62 812-3456-7890</li>
+            <li><strong>Email:</strong> reservasi@hotelharapanjaya.id</li>
+          </ul>
+        </div>
+
+        <form class="booking-form" onsubmit="kirimReservasi(event)">
+          <div class="form-group">
+            <label for="nama">Nama Lengkap</label>
+            <input type="text" id="nama" placeholder="Masukkan nama Anda" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="checkin">Tanggal Check-in</label>
+              <input type="date" id="checkin" required />
+            </div>
+            <div class="form-group">
+              <label for="checkout">Tanggal Check-out</label>
+              <input type="date" id="checkout" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="tipeKamar">Tipe Kamar</label>
+            <select id="tipeKamar">
+              <option value="Kamar Standar">Kamar Standar — Rp 350.000/malam</option>
+              <option value="Kamar Deluxe">Kamar Deluxe — Rp 500.000/malam</option>
+              <option value="Kamar Suite">Kamar Suite — Rp 750.000/malam</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 4px;">
+            Kirim Permintaan Reservasi
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 Hotel Harapan Jaya. Hak Cipta Dilindungi.
+    </div>
+  </footer>
+
+  <script>
+    function pilihKamar(namaKamar) {
+      const select = document.getElementById('tipeKamar');
+      select.value = namaKamar;
+    }
+
+    function kirimReservasi(e) {
+      e.preventDefault();
+      const nama = document.getElementById('nama').value;
+      const checkin = document.getElementById('checkin').value;
+      const checkout = document.getElementById('checkout').value;
+      const kamar = document.getElementById('tipeKamar').value;
+
+      alert(
+        `Terima kasih, ${nama}!
+
+Permintaan reservasi Anda untuk:
+• Tipe Kamar: ${kamar}
+• Check-in: ${checkin}
+• Check-out: ${checkout}
+
+telah dicatat. Tim Hotel Harapan Jaya akan segera menghubungi Anda.`
+      );
+    }
+  </script>
+</body>
+</html>
